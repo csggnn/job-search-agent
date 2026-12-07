@@ -143,7 +143,8 @@ uvx pre-commit run ruff-format-fix --hook-stage manual --files <file>
 In Claude Code, `.claude/hooks/ruff.sh` applies the ruff fixes and formatting to each
 edited `.py` file and returns the findings ruff cannot fix.
 
-CI (`.github/workflows/ci.yml`) runs the hooks except `export-diagram`, and the OpenSpec
+CI (`.github/workflows/ci.yml`) runs the hooks except `export-diagram`, a gitleaks scan of the
+checkout (the manual-stage `gitleaks-dir` hook) and the OpenSpec
 checks, in the `check` job on pull requests and pushes to `master`. The `unit-tests` job
 runs the unit suite in the container. `check` and `unit-tests` are required before merge. `package.json` pins the OpenSpec CLI. CI runs
 `npx openspec validate --all --no-interactive` and checks that the files under `.claude/`

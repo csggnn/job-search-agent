@@ -31,6 +31,10 @@ jobs:
           SKIP: export-diagram
         run: uvx pre-commit run --all-files --show-diff-on-failure
 
+      - name: Scan the checkout for secrets
+        if: ${{ !cancelled() }}
+        run: uvx pre-commit run gitleaks-dir --hook-stage manual --all-files
+
       - name: Install OpenSpec
         if: ${{ !cancelled() }}
         run: npm ci --ignore-scripts --no-audit --no-fund

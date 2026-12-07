@@ -36,6 +36,12 @@ repos:
     rev: v8.30.0
     hooks:
       - id: gitleaks
+      # CI: scans the checkout. The gitleaks hook scans staged changes only.
+      - id: gitleaks
+        alias: gitleaks-dir
+        name: Detect hardcoded secrets in the checkout
+        entry: gitleaks dir --redact --verbose
+        stages: [manual]
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.32.0
     hooks:
