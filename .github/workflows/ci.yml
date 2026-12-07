@@ -47,7 +47,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           npx openspec update --force > /dev/null
-          git diff --exit-code -- .claude
+          changes=$(git status --porcelain --untracked-files=all -- .claude)
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            git diff -- .claude
+            exit 1
+          fi
 
   # exception: the tests run in the project container.
   unit-tests:
