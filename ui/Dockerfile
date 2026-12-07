@@ -1,6 +1,6 @@
 # Image for the read-only database UI and its browser tests. Separate from the pipeline
 # image: it holds Flask, Playwright and Chromium, and none of the pipeline's packages.
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 WORKDIR /workspace
 
