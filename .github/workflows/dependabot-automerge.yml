@@ -2,7 +2,7 @@ name: Dependabot auto-merge
 
 # Sets auto-merge on each push to a Dependabot pull request. A minor or patch update
 # enables it; the pull request merges after the required checks pass. Any other update
-# type, or failed metadata, disables it.
+# type, or failed metadata, disables it. A failed auto-merge lookup fails the job.
 on: pull_request
 
 permissions: {}
@@ -31,7 +31,8 @@ jobs:
               gh pr merge "$PR_URL" --auto --merge
               ;;
             *)
-              if [ "$(gh pr view "$PR_URL" --json autoMergeRequest -q '.autoMergeRequest != null')" = true ]; then
+              auto_merge=$(gh pr view "$PR_URL" --json autoMergeRequest -q '.autoMergeRequest != null')
+              if [ "$auto_merge" = true ]; then
                 gh pr merge "$PR_URL" --disable-auto
               fi
               ;;
