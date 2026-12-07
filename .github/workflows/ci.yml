@@ -47,10 +47,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           npx openspec update --force > /dev/null
-          changes=$(git status --porcelain --untracked-files=all -- .claude)
+          changes=$(git status --porcelain --untracked-files=all -- .claude .agents)
           if [ -n "$changes" ]; then
             printf '%s\n' "$changes"
-            git diff -- .claude
+            git diff -- .claude .agents
             exit 1
           fi
 

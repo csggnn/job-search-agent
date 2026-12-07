@@ -147,9 +147,9 @@ CI (`.github/workflows/ci.yml`) runs the hooks except `export-diagram`, a gitlea
 checkout (the manual-stage `gitleaks-dir` hook) and the OpenSpec
 checks, in the `check` job on pull requests and pushes to `master`. The `unit-tests` job
 runs the unit suite in the container. `check` and `unit-tests` are required before merge. `package.json` pins the OpenSpec CLI. CI runs
-`npx openspec validate --all --no-interactive` and checks that the files under `.claude/`
-match `openspec update` at the pinned version. The `.claude/skills/openspec-*` files are
-generated. Dependabot updates GitHub Actions, pre-commit hooks, pip and npm packages and
+`npx openspec validate --all --no-interactive` and checks that the files under `.claude/` and `.agents/`
+match `openspec update` at the pinned version. The `.agents/skills/` files and the
+`.claude/skills/openspec*` links to them are generated. Dependabot updates GitHub Actions, pre-commit hooks, pip and npm packages and
 Docker base images weekly. `.github/workflows/openspec-regenerate.yml` regenerates the
 OpenSpec files on a Dependabot bump. `.github/workflows/dependabot-automerge.yml` enables
 auto-merge on a Dependabot pull request with a minor or patch update and disables it for
