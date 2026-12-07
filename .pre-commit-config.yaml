@@ -11,7 +11,7 @@ repos:
       - id: check-json
       - id: check-added-large-files
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    rev: v0.17.6
     hooks:
       # Commits and CI: report only.
       - id: ruff-check
