@@ -456,8 +456,9 @@ pull request.
 ## Static analysis
 
 `.pre-commit-config.yaml` pins each hook by `rev`: pre-commit-hooks (whitespace, YAML,
-TOML, JSON, large files), ruff (`ruff check --fix`, `ruff format`), shellcheck, gitleaks and
-zizmor. pre-commit installs each in its own environment, so the host needs uv and no
+TOML, JSON, large files), ruff (`ruff check --no-fix`, `ruff format --check`), shellcheck,
+gitleaks and zizmor. The ruff fix entries (`ruff-fix`, `ruff-format-fix`) run in the manual
+stage only. pre-commit installs each in its own environment, so the host needs uv and no
 project dependencies. The local `export-diagram` hook runs `scripts/export_diagram.sh`.
 pre-commit runs the hooks on the staged files; unstaged changes are stashed during the run.
 `pyproject.toml` configures ruff. Size and complexity rules (`C901`, `PLR09xx`) are not

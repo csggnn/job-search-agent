@@ -13,9 +13,21 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.3
     hooks:
+      # Commits and CI: report only.
       - id: ruff-check
-        args: [--fix]
+        alias: ruff-lint
+        args: [--no-fix, --output-format=concise]
       - id: ruff-format
+        alias: ruff-format-lint
+        args: [--check]
+      # Fixes: run on request with --hook-stage manual.
+      - id: ruff-check
+        alias: ruff-fix
+        args: [--fix]
+        stages: [manual]
+      - id: ruff-format
+        alias: ruff-format-fix
+        stages: [manual]
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
     hooks:

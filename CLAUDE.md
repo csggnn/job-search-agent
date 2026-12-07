@@ -130,17 +130,18 @@ podman-compose exec job-search python3 -m unittest discover -s tests/e2e    # ne
 `.pre-commit-config.yaml` defines the text checks: whitespace, YAML, TOML and JSON, ruff
 (configured in `pyproject.toml`), shellcheck, gitleaks, zizmor, and the `export-diagram`
 hook. Install the hooks once per clone with `uvx pre-commit install`. Every file passes
-`uvx pre-commit run --all-files`. To exclude one line from a ruff rule, end it with
-`# noqa: <code>`, e.g. `# noqa: E501`.
+`uvx pre-commit run --all-files`. The commit hooks report findings and leave files
+unchanged. The ruff fixes and formatting run from the manual stage. To exclude one line
+from a ruff rule, end it with `# noqa: <code>`, e.g. `# noqa: E501`.
 
 ```
 uvx pre-commit run --all-files
-uvx pre-commit run ruff-check --files <file>
-uvx pre-commit run ruff-format --files <file>
+uvx pre-commit run ruff-fix --hook-stage manual --files <file>
+uvx pre-commit run ruff-format-fix --hook-stage manual --files <file>
 ```
 
-In Claude Code, `.claude/hooks/ruff.sh` runs the ruff hooks on each edited `.py` file and
-returns the findings ruff cannot fix.
+In Claude Code, `.claude/hooks/ruff.sh` applies the ruff fixes and formatting to each
+edited `.py` file and returns the findings ruff cannot fix.
 
 CI (`.github/workflows/ci.yml`) runs the hooks except `export-diagram`, and the OpenSpec
 checks, in the `check` job on pull requests and pushes to `master`. The `unit-tests` job
