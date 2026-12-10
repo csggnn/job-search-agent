@@ -1,5 +1,5 @@
 # === AI + Agent ===
-aisuite==0.1.11
+aisuite==0.2.0
 anthropic
 groq
 tavily-python>=0.7.12
