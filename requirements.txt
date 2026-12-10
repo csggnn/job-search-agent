@@ -2,7 +2,7 @@
 aisuite==0.2.0
 anthropic
 groq
-tavily-python>=0.7.12
+tavily-python>=0.8.5
 
 # === Job search ===
 python-jobspy
